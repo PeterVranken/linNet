@@ -46,14 +46,14 @@ include $(sharedMakefilePath)compileAndLink.mk
 # presence is a not checked pre-requisite.
 .PHONY: build
 build: makeDir #generateVersionFile
-	$(MAKE) INC_DEP=1 $(targetDir)$(target).exe
+	$(MAKE) INC_DEP=1 $(targetDir)$(targetName)
 
 # Rebuild the application.
 #   Note, the denpedencies don't need to be loaded in case of a re-build.
 .PHONY: rebuild
 rebuild: clean #generateVersionFile
 	$(MAKE) makeDir
-	$(MAKE) $(targetDir)$(target).exe
+	$(MAKE) $(targetDir)$(targetName)
 
 .PHONY: help_buildProducts
 help_buildProducts:

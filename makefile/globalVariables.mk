@@ -84,6 +84,9 @@ targetDirName := $(if $(findstring Windows,$(OS)),win,$(OS))/
 targetDir := bin/$(targetDirName)$(CONFIG)/
 #$(info $$(targetDir)="$(targetDir)")
 
+# The file name of the executable.
+targetName = $(target)$(if $(findstring Windows,$(OS)),.exe,)
+
 # We can place the object files into a folder tree under $(targetDir), which has the same
 # structure as the source file tree or we can place all object files as siblings flat into
 # $(targetDir).

@@ -135,8 +135,8 @@ ifeq ($(SAVE_TMP),1)
 endif
 # Debug settings see https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html#Debugging-Options
 ifeq ($(CONFIG),DEBUG)
-    cFlags += -g3 -gdwarf-2 -Og #-Winline 
-    
+    cFlags += -g3 -gdwarf-2 -Og #-Winline
+
     # The Embedded Coder generated source files suffer from frequent occurances of unused
     # variables. This spoils the console output and may obscure other, relevant messages.
     # We turn it off at least in DEBUG compilation. PRRODUCTION code should however be kept
@@ -188,7 +188,7 @@ ifeq ($(OS),Windows_NT)
     # A single (compiled) resource file is demanded for the project if it is build under
     # Windows.
     projectResourceFile := $(targetDir)obj/$(target).res
-    
+
     # A general auto rule for compiling resource files under Windows is added.
     #   TODO The rule is insufficient. The prerequisite is the *.rc file which references
     # external files, e.g. icon files. These external files should also be prerequisites.
@@ -221,7 +221,7 @@ $(targetDir)$(target).a: $(objFileList)
 lFlags = -Wl,--gc-sections -Wl,-sort-common -Wl,-Map="$(targetDir)$(target).map" -Wl,--cref \
          -Wl,--warn-common,--warn-once -Wl,-g -Wl,--print-memory-usage
 
-$(targetDir)$(target).exe: $(objFileList) $(libList) $(projectResourceFile)
+$(targetDir)$(targetName): $(objFileList) $(libList) $(projectResourceFile)
 	$(info Linking project. Mapfile is $(targetDir)$(target).map)
 	$(gcc) $(lFlags) -o $@ $(objFileList) $(projectResourceFile) -Wl,--start-group $(libList) -lm -Wl,--end-group
 	$(size) $@
